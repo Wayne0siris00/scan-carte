@@ -1,9 +1,11 @@
-from fastapi import FastAPI, UploadFile  #j'appelle mon API FASTAPI 
-from dotenv import load_dotenv
-load_dotenv()
-from google import genai
-client = genai.Client()
-app = FastAPI()
+from fastapi import FastAPI, UploadFile  # outil permettant creation API et pour detecter que le parametre est un fichier envoyer 
+from dotenv import load_dotenv # permet de charger ma clé qui ets dans un fichier non transmit sur github
+from google import genai  #importation de google pour gemini
+
+app = FastAPI()   # c'dst ici que je construit mon API vide pour le moment
+load_dotenv()  # la fonction qui rends mon API disponible/utilisable pour mon programme
+client = genai.Client() # lien qui nous relie a l'API gemini 
+
 @app.get("/api/hello")
 def dictio():
     return{ "message" : "bonjour"}
